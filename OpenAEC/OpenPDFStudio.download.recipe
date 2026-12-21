@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Description</key>
+	<string>Downloads the latest release version of Open PDF Studio from GitHub.</string>
+	<key>Identifier</key>
+	<string>io.github.hjuutilainen.download.OpenPDFStudio</string>
+	<key>Input</key>
+	<dict>
+		<key>NAME</key>
+		<string>OpenPDFStudio</string>
+		<key>INCLUDE_PRERELEASES</key>
+		<string></string>
+	</dict>
+	<key>MinimumVersion</key>
+	<string>1.0.4</string>
+	<key>Process</key>
+	<array>
+		<dict>
+			<key>Processor</key>
+			<string>GitHubReleasesInfoProvider</string>
+			<key>Arguments</key>
+			<dict>
+				<key>github_repo</key>
+				<string>OpenAEC-Foundation/open-pdf-studio</string>
+				<key>asset_regex</key>
+				<string>^Open\.PDF\.Studio_[0-9.]+_universal\.dmg$</string>
+				<key>include_prereleases</key>
+				<string>%INCLUDE_PRERELEASES%</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>URLDownloader</string>
+			<key>Arguments</key>
+			<dict>
+				<key>url</key>
+				<string>%url%</string>
+				<key>filename</key>
+				<string>%NAME%.dmg</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>EndOfCheckPhase</string>
+		</dict>
+		<dict>
+			<key>Processor</key>
+			<string>CodeSignatureVerifier</string>
+			<key>Arguments</key>
+			<dict>
+				<key>input_path</key>
+				<string>%pathname%/Open PDF Studio.app</string>
+				<key>requirement</key>
+				<string>identifier "org.openaec.openpdfstudio" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "7KFV4QY98M"</string>
+				<key>strict_verification</key>
+				<true/>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>
