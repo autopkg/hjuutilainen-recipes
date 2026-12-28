@@ -74,27 +74,29 @@ class HashiCorpURLProvider(URLGetter):
         releases = self.download_releases_info(base_url)
         # print(json.dumps(releases, sort_keys=True, indent=4, separators=(',', ': ')))
 
-        # Sort versions with LooseVersion and get a dictionary for the latest version
+        # Sort versions with LooseVersion, newest first
         versions = releases.get('versions', None)
         version_numbers = versions.keys()
         release_numbers = [ v for v in version_numbers if RELEASE_RE.match(v) ]
         release_numbers.sort(key=LooseVersion, reverse=True)
-        latest_version = versions[release_numbers[0]]
-        # print(json.dumps(latest_version, sort_keys=True, indent=4, separators=(',', ': ')))
 
-        # Set the version variable
-        self.env["version"] = latest_version.get('version', None)
-
-        # Go through the builds and get the os and arch specific download URL
-        builds = latest_version.get('builds', [])
-        found_build = next((build for build in builds if build['os'] == operating_system and build['arch'] == architecture), None)
-        if found_build:
+        # Use the newest release that has a build for this os and arch. Some
+        # patch releases are published for other platforms only (Vault 2.0.1
+        # had Linux builds only), so the newest release may have no build here.
+        for release_number in release_numbers:
+            release = versions[release_number]
+            builds = release.get('builds', [])
+            found_build = next((build for build in builds if build['os'] == operating_system and build['arch'] == architecture), None)
+            if not found_build:
+                self.output("Skipping %s: no build for os: %s, arch: %s" % (release_number, operating_system, architecture), verbose_level=2)
+                continue
             source_url = found_build.get('url', None)
             if not source_url:
                 raise ProcessorError("No URL found for os: %s, arch: %s" % (operating_system, architecture))
+            # Set the version variable
+            self.env["version"] = release.get('version', None)
             return source_url
-        else:
-            raise ProcessorError("No build for os: %s, arch: %s" % (operating_system, architecture))
+        raise ProcessorError("No build for os: %s, arch: %s" % (operating_system, architecture))
 
     def main(self):
         project_name = self.env.get("project_name")
