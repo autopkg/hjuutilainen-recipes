@@ -3,13 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>Description</key>
-	<string>Downloads the latest TeXstudio.</string>
+	<string>Downloads the latest TeXstudio.
+
+Set BUILD to 'osx' for the Intel build (default) or 'osx-m1' for the Apple silicon build.</string>
 	<key>Identifier</key>
 	<string>io.github.hjuutilainen.download.TeXstudio</string>
 	<key>Input</key>
 	<dict>
 		<key>NAME</key>
 		<string>TeXstudio</string>
+		<key>BUILD</key>
+		<string>osx</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>0.5.0</string>
@@ -23,7 +27,7 @@
 				<key>github_repo</key>
 				<string>texstudio-org/texstudio</string>
 				<key>asset_regex</key>
-				<string>texstudio-[0-9\.]+-osx\.zip</string>
+				<string>texstudio-[0-9\.]+-%BUILD%\.zip</string>
 			</dict>
 		</dict>
 		<dict>
