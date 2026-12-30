@@ -8,7 +8,8 @@
 Input options:
 
 - ARCHITECTURE: Either arm64 (default) for Apple Silicon, or x64 for Intel. Supported in v2.93 through current release, but x64 is not supported in major version 5 or later (see below).
-- MAJOR_VERSION: A major version number (default should be the latest major version). This recipe supports major versions 2 through current release, but x64 downloads must use major version 4 or older.</string>
+- MAJOR_VERSION: A major version number (default should be the latest major version). This recipe supports major versions 2 through current release, but x64 downloads must use major version 4 or older.
+- RELEASE_URL: The Blender release directory to read, ending in a slash. The default is the NLUUG mirror of download.blender.org, because download.blender.org now answers scripted requests with a Cloudflare challenge (HTTP 403). Any mirror with the same layout works.</string>
 	<key>Identifier</key>
 	<string>io.github.hjuutilainen.download.Blender</string>
 	<key>Input</key>
@@ -19,6 +20,8 @@ Input options:
 		<string>arm64</string>
 		<key>MAJOR_VERSION</key>
 		<string>5</string>
+		<key>RELEASE_URL</key>
+		<string>https://ftp.nluug.nl/pub/graphics/blender/release/</string>
 	</dict>
 	<key>MinimumVersion</key>
 	<string>1.0.3</string>
@@ -32,7 +35,7 @@ Input options:
 			<key>Arguments</key>
 			<dict>
 				<key>url</key>
-				<string>https://download.blender.org/release/</string>
+				<string>%RELEASE_URL%</string>
 				<key>re_pattern</key>
 				<string>(?s)(Blender(%MAJOR_VERSION%\.\d+)/)(?!.*(Blender(%MAJOR_VERSION%\.\d+)/))</string>
 			</dict>
@@ -45,9 +48,9 @@ Input options:
 			<key>Arguments</key>
 			<dict>
 				<key>URL_INTER</key>
-				<string>https://download.blender.org/release/%match%</string>
+				<string>%RELEASE_URL%%match%</string>
 				<key>url</key>
-				<string>https://download.blender.org/release/%match%</string>
+				<string>%RELEASE_URL%%match%</string>
 				<key>re_pattern</key>
 				<string>(?s)(blender-(?P&lt;version&gt;\d+\.\d+\.\d+)-macos-%ARCHITECTURE%.dmg)(?!.*(blender-(\d+\.\d+\.\d+)-macos-%ARCHITECTURE%.dmg))</string>
 			</dict>
